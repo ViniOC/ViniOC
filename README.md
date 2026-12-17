@@ -1,74 +1,65 @@
-<!--horizontal divider(gradiant)-->
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif">
-
-<!--h1 without bottom border-->
-<div id="user-content-toc">
-  <ul align="center">
-    <summary><h1 style="display: inline-block">Olá 👋, Eu sou o Vinicius</h1></summary>
-  </ul>
-</div>
-
-<!--h2 without bottom border-->
-<div id="user-content-toc">
-  <ul align="center">
-    <summary><h2 style="display: inline-block">Ponte entre negócio e tecnologia</h2></summary>
-  </ul>
-</div>
-
-<!--Intro start-->
-
-- 💼 Analista de Projetos na **Orbitus Tecnologia**, atuando como PJ desde março de 2026
-- 🔭 Trabalho traduzindo requisitos de clientes corporativos em tickets técnicos, conduzindo reuniões, reportando bugs e desenhando fluxos de IA
-- ☁️ Atuo entre projeto, backend e integrações — com foco em AWS, automação e fluxos conversacionais via WhatsApp Business API
-- 🎓 Formado em Análise e Desenvolvimento de Sistemas (ADS) pela FIAP
-- 🏆 Time vice-campeão em competição de produtos de IA na FIAP (12 equipes) com o projeto "Pé na Estrada"
-- 🍕 Gerencio parte da operação e folha de pagamento de uma pizzaria da família, onde também desenvolvo um sistema próprio de PDV/KDS
-- 📝 Aqui está o meu linkedin: https://www.linkedin.com/in/vinicius-de-oliveira-coutinho/ — Fique à vontade para me chamar
-- 💬 Vamos trocar conhecimentos juntos!
-- 📫 Sinta-se à vontade para entrar em contato comigo: **viniciusoliveiracoutinho@gmail.com**
-- 🏠 Não hesite em me mandar um 👋 no Discord – coutinho#1077
-
-<!--Intro end-->
-
-<!--h1 without bottom border-->
-<div id="user-content-toc">
-  <ul align="center">
-    <summary><h2 style="display: inline-block">Tecnologias que eu utilizo👨🏻‍💻</h2></summary>
-  </ul>
-</div>
-
-<!--tech stack icons-->
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,ts,py,java,react,nextjs,nodejs,html,css,git,github,vscode,figma,discord,aws,postgres,prisma,docker&perline=14" />
-  </a>
+  <img src="assets/ponte.svg" width="100%" alt="Em pixel art, Vinicius atravessa uma ponte levando um pedido da pizzaria até o servidor e volta com a pizza pronta" />
 </p>
 
-**Backend & Integrações:** Node.js, Fastify, Prisma, PostgreSQL, Supabase, APIs REST, WhatsApp Business API, n8n
+<h1 align="center">Vinicius Coutinho</h1>
 
-**Cloud & IA:** AWS (Bedrock, Lambda, DynamoDB, Step Functions, Aurora, Rekognition), automação de fluxos de IA, Claude API
-
-**Frontend:** React, Next.js, HTML, CSS, JavaScript
-
-**Outros:** Metodologias Scrum, gestão de projetos técnicos, documentação de processos
-
-<!-- Connect with me -->
-<!--h2 without bottom border-->
-<div id="user-content-toc">
-  <ul align="center">
-    <summary><h2 style="display: inline-block">Connect With Me🤝</h2></summary>
-  </ul>
-</div>
-
-<!--icons and links-->
 <p align="center">
-<a href="https://www.linkedin.com/in/vinicius-de-oliveira-coutinho/" target="blank"><img align="center" src="https://user-images.githubusercontent.com/88904952/234979284-68c11d7f-1acc-4f0c-ac78-044e1037d7b0.png" alt="linkedin" height="50" width="50" /></a>
+  <b>Analista de projetos.</b> Faço a ponte entre o negócio e a tecnologia,<br/>
+  e também construo o software.
 </p>
 
+<p align="center">
+  <a href="https://vcoutinho.dev">vcoutinho.dev</a> ·
+  <a href="https://www.linkedin.com/in/vinicius-de-oliveira-coutinho/">LinkedIn</a> ·
+  <a href="mailto:viniciusoliveiracoutinho@gmail.com">E-mail</a>
+</p>
 
-<!--horizontal divider(gradiant)-->
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif">
+<br/>
 
-----------------------------------------------------------------------
-<!--Credit: [1010nishant](https://github.com/1010nishant)
-Last Edited on: 12/8/2026-->
+Trabalho entre o cliente e o time de desenvolvimento: levanto requisitos, transformo pedidos em escopo e acompanho até a entrega. Antes da tecnologia, fui gerente de uma pizzaria, onde aprendi a liderar pessoas e processos com senso de dono. Como também programo, consigo discutir custo, prazo e risco técnico tanto com quem decide quanto com quem constrói.
+
+## <img src="assets/prancheta.svg" width="28" /> O que eu faço hoje
+
+**Analista de projetos na Orbitus Tecnologia**, desde fevereiro de 2026.
+
+- Levanto requisitos com clientes corporativos e transformo em especificações e tickets para o desenvolvimento
+- Acompanho a implantação das soluções, do escopo à entrega, junto com o time técnico
+- Organizo backlog e documentação, conduzo reuniões e reporto bugs com contexto suficiente para o dev agir
+- Explico aos clientes os trade-offs técnicos e de custo, inclusive em fluxos de IA, AWS e WhatsApp
+
+## <img src="assets/pizza.svg" width="28" /> SistemaPDV
+
+Produto próprio, código privado. Sistema para pizzarias com frente de caixa, cozinha (KDS), delivery, cardápio online e atendimento por IA no WhatsApp. Nasceu da minha experiência gerenciando a pizzaria da família e está em uso real lá desde o segundo semestre de 2026.
+
+- Conduzi do levantamento na operação real à implantação, com decisões documentadas e runbook para o horário de pico
+- Pedidos do balcão, do totem, da loja online e do WhatsApp caem no mesmo fluxo de cozinha, entrega e caixa
+- Multi-tenant, com isolamento por loja via RLS no Postgres. TypeScript, React, Fastify, Prisma, Supabase e Gemini
+- Migração em andamento para a AWS com Terraform: Lambda, DynamoDB, ECS Fargate, SQS, Cognito e CloudFront
+
+## <img src="assets/servidor.svg" width="28" /> Servidor próprio
+
+Servidor Debian em casa com uns 30 containers Docker (Nextcloud, Immich, Paperless), acesso privado por Tailscale, observabilidade com Prometheus, Grafana e Loki, e VMs KVM para o CI do SistemaPDV e para o Coolify. O [vcoutinho.dev](https://vcoutinho.dev) roda nele.
+
+## <img src="assets/relogio.svg" width="28" /> RERelogio
+
+[Firmware em C](https://github.com/ViniOC/RERelogio) para um relógio de mesa com ESP8266: mostra hora, clima e meu limite de uso do Claude, em pixel art que acompanha o nascer e o pôr do sol de verdade.
+
+## <img src="assets/chapeu.svg" width="28" /> Formação
+
+- Análise e Desenvolvimento de Sistemas na **FIAP** (2024–2025)
+- 2º lugar entre 12 finalistas no **FIAP Next**, com uma plataforma de IA para orçamentos automatizados de automóveis (Java, Spring Boot, Oracle)
+
+## <img src="assets/codigo.svg" width="28" /> Ferramentas
+
+<p>
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nodejs,java,spring,py,postgres,prisma,supabase,aws,terraform,docker,linux,githubactions,grafana,prometheus&perline=9" />
+</p>
+
+**Projetos e gestão:** levantamento de requisitos, escopo, backlog, documentação, comunicação com clientes, Scrum, ClickUp, Notion<br/>
+**Desenvolvimento:** TypeScript, JavaScript, React, Node.js (Fastify), Java (Spring Boot), Python, SQL<br/>
+**Dados:** PostgreSQL, Supabase, Prisma, Oracle (PL/SQL), MySQL, MongoDB<br/>
+**Infra e cloud:** AWS, Azure, Terraform, Docker, Linux, KVM, GitHub Actions, Prometheus, Grafana, Loki<br/>
+**IA:** integração de modelos em produto (Gemini, Claude), automação de fluxos, e programo com agentes (Claude Code e Codex) verificando com testes e CI
+
+<sub>As imagens em pixel art são geradas por <code>assets/gerar.py</code>, com a mesma paleta e o mesmo personagem do meu site.</sub>
