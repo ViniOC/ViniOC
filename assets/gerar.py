@@ -9,25 +9,182 @@ PASTA = Path(__file__).parent
 
 # Cada letra é uma cor; ponto é transparente.
 CORES = {
-    'h': '#2a1c17', 's': '#ecc0a0', 'k': '#1b1b3a', 'g': '#1b1b3a', 'l': '#f4f8fa',
+    'h': '#2a1c17', 's': '#ecc0a0', 'k': '#1b1b3a', 'l': '#f4f8fa',
     'm': '#4a2f22', 'a': '#a8503f', 'w': '#ffffff', 'c': '#bcc6df', 'd': '#27305e',
     't': '#3a2a22', 'y': '#ffc531', 'o': '#d9822b', 'r': '#e8412c', 'b': '#6fc3ef',
     'v': '#46b978', 'n': '#4a4f8f', 'e': '#fff4d6',
 }
 
-CORPO = ['...hhhhhh...', '..hhhhhhhh..', '..hhsshhhh..', '..hssssssh..', '..gggssggg..',
-         '..gllggllg..', '..glkssklg..', '..gggssggg..', '..ssssssss..', '..ssssssss..',
-         '..sssaasss..', '...ssssss...', '....ssss....', '..wwcwwcww..', '.wwwwccwwww.',
-         '.wcwwccwwcw.', '.scwwccwwcs.', '...wwccww...', '...dddddd...']
-PERNAS = [
-    ['...dd..dd...', '...dd..dd...', '...dd..dd...', '...tt..tt...'],
-    ['...dd.dd....', '..dd...dd...', '.dd.....dd..', '.tt.....tt..'],
-    ['....dddd....', '....dddd....', '....dd.d....', '....tt.t....'],
+# Personagem de corpo inteiro: o busto é o avatar do app Financeiro e o corpo foi desenhado em
+# alta resolução continuando a camisa; o conjunto foi reduzido de uma vez para pixel art (gerado
+# fora deste repositório). Mesmos dados em curriculo/site.js; mudou aqui, mude lá.
+PELE = {"a": "#2a1812", "b": "#2d2326", "c": "#2a1811", "d": "#21130d", "e": "#4b3932", "f": "#2a1710", "g": "#2e1b13", "h": "#3b2014", "i": "#42271b", "j": "#9d725c", "k": "#794832", "l": "#e4875c", "m": "#fdab7c", "n": "#e1a17d", "o": "#000000", "p": "#3c4570", "q": "#e5cebf", "r": "#f2b28a", "s": "#f1dbcc", "t": "#fcece0", "u": "#f4e1d4", "v": "#fae9dc", "w": "#fbecdf", "x": "#eddccf", "y": "#fbebde", "z": "#313552", "A": "#343e6d", "B": "#343e6e"}
+CORPO = [
+    '.............................................................',
+    '...........................aaaaaaaa..........................',
+    '..........................abbcdcbbba.........................',
+    '.......................aaaefghiihgcbaa.......................',
+    '......................addghiiiehhiicddaa.....................',
+    '...................aaadgiiigiigiiihfiidbaaa..................',
+    '..................adgdhihgcdgifdgiihdiifbbba.................',
+    '..................agghfdfcffdghhddhigfidhdiaa................',
+    '.................aacghgddhgggddcgddhhdidhihbca...............',
+    '................abbgghhihhhffggfdddfgdgdhihgjea..............',
+    '................adhhddfhhhhhiifffddddddfhhhgbha..............',
+    '................adfghfdddfhhhiklljlkihdffgfgifa..............',
+    '...............adhfffddkkkgijlllmmmljlidfghigcea.............',
+    '...............adhffdgjljlllllmmmmmmlnkiidgggdjca............',
+    '..............abgfghgklmmmmmmmmmmmmmnkkllifhhicea............',
+    '..............abdghhijmmmmmmmmmmmmmmmmmmmjhdffda.............',
+    '..............adhghfenmmmmmmmmmmmmmmmmmmmlkdfgda.............',
+    '..............adfgffjmmkfgikjmmmmmmmmmmmmmjhgfda.............',
+    '..............abdfdkmnegiiihfilmmmmmmmmmmmnidgba.............',
+    '..............aeddgljkjjjkkkghjmmmmmnnmmmmlifha..............',
+    '..............aedddkkjlllllljkjmmmnkgffhknmggfa..............',
+    '..............ajniemjljkddiklliiejkihfhihkmdgda..............',
+    '.............aelljkmjlkkkoddijkmlkklllljkhjddba..............',
+    '.............aklllkmjllllljkkjkmmjkkkjjlljhdda...............',
+    '.............akmlllmnklllllllklmmkeioeoejlkdda...............',
+    '.............akmlnmmmlklmmmljjlmmkjjkiejelkoba...............',
+    '.............akmllmmmmnjkkkkjllmmljlllllllejlea..............',
+    '.............abmmlmmmmmmmmlllmmmmlklmmllllillea..............',
+    '..............ajlkmmmmmmmlmlllmmmllkkjllljjllea..............',
+    '...............ademmmmnkkjljjkllllllmljkjmklmba..............',
+    '................aemmmmefiikkiikkikllmmmmmmjllpa..............',
+    '................aemmmmkkdkjjjklkiijllmmmmnlmea...............',
+    '................aemmmmlljjqqrllljkkiilmmmjjka................',
+    '.................akmmmmmmllsttturlkhgimmmjba.................',
+    '.................aenmmmmmmlllrqsqjijkkmmnea..................',
+    '..................aemmmmmmmmllllllmmlmmmjea..................',
+    '..................aekmmmmmmmllmmmmmmmmmnea...................',
+    '...................abjmmmmmmljlmmmmmmmnea....................',
+    '..................apdkkmmmmmmmmmmmmmmlba.....................',
+    '.................apjjklikllnmmmmmmmnkda......................',
+    '.................aeqjkmliekjlllllkkhjqba.....................',
+    '................aaesjjmmlkihikkkhijkjqjbaa...................',
+    '..............aabenvqjlmmllkkkiekllkjrqekbaa.................',
+    '............aaokjjsvujjmmllllllllllkjqqnjjedaa...............',
+    '...........abdqqvnuvvqelmmlllllllllknqqqjqnneea..............',
+    '...........ajqvvqnwvvvqinmmllllllljjquqqnqqqqjba.............',
+    '...........avuvsqnvvvvvqklmmlllllljqsvxqqqqqqsxea............',
+    '...........auxsvvnvvvvvvnkjlllllljjsvvvuvjqqsssska...........',
+    '........aaaasvvvvnvvvvqnqqkjlllllkqxnqwvvnqquvusqaaaa........',
+    '.......acffjuvvwvnvwqnnnjvqjjmmmkqvqnnjxvqnuvvvuqccffa.......',
+    '......afknquxuwvvqnnnqqrnnuxjlmjrvqnqqrnnnqvvvvqvuqnea.......',
+    '......aixttvuquvvvsqqqqsqrjnxkjevqjqqqqqqsvvvvusvtttqia......',
+    '.....acqtttwvssvvvwwvusvsqqqqjeqnnqqqssuvvwwvvquyttttnfa.....',
+    '....afjttttvvsquvvvvwvvvvssqqjqjjqqssvvvvvtvvvqvvtttttjfa....',
+    '....aevttttwvsqqvvvwtwttvvvxqnqnqsuuvvvvvvwvvsqvvtttttuea....',
+    '...afntttttwvvqqvvvwyttttvvvqqqqxsvvvvvvvtvvvqqvvttttttjfa...',
+    '...acqttttttvvsquvywtwtwtvvvqqqqusvvvvvvvvvvvsqvvttttttnca...',
+    '...afqttttttvvuqqyvywtwvvvvvqqvvuqvvvvvvyvyvxqqvvttttttnfa...',
+    '...acqtttsvuuvvqqyvvvvyyvyvvqqvvvqvvvvyvvvvvsqsvxtvstttqca...',
+    '...afqttvsvuquvqqsvvyyyyvvuuqqvvvqvvvvvvvvvvsquustvsvttqfa...',
+    '...afxttvsvuqqvqqqvvvyyvvvusqqvvvsvvvvvvvvvvsqvqqtvsvttqca...',
+    '...afxttvstjjuvuuuttytttttvuuuuvvvtyyvyyyvxxsqxsjntsvttqfa...',
+    '...actttvstjjtttttttttttttttttuvtttttttttusssssseqtsvttxfa...',
+    '...agtttvstnktttttttttttttttttuvtttttttttusssssseqtsvttuca...',
+    '...aitttvstqetttttttttttttttttuvtttttttttussssssgutsvtttca...',
+    '...aitttustxhttttttttttttttttyvvtttttttttusssssqhttsutttga...',
+    '...aetttusttguttttttttttttttttvvtttttttttusssssqettsutttia...',
+    '...aetttustteqttttttttttttttttuvtttttttttusssssnkttsutttia...',
+    '...aetttusttknttttttttttttttttuvtttttttttusssssjjttsutttea...',
+    '...aeqqqqxttjnttttttttttttttttuvtttttttttusssssjjttsqqqqea...',
+    '..aceeihcccigjttttttttttttttttvvtttttttttusssssjgiccchieefa..',
+    '..acnssssqqkfjtttttttttttttttyvvtttttttttussssskfjqqssssjfa..',
+    '..acjqqqsssjckttttttttttttttttuvtttttttttssssssecjsssqqqjfa..',
+    '...afccccgihcettttttttttttttttuvtttttttttssssssifhigccccca...',
+    '...afkkkkkkgagttttttttttttttttuvtttttttttsssssqfagkkkkkkfa...',
+    '...aflmmmmliafxtttttttttttttttuvtttttttttsssssqfailmmmmjfa...',
+    '...acjmmmmliafqtttttttttttttttvvtttttttttsssssncailmmmmjfa...',
+    '...afjmmmmlgacnttttttttttttttyvvtttttttttsssssjcaglmmmmjfa...',
+    '...afjmmmmlcafnvvvvvvvvvvvvvvvuuvvvvvvvvvsssssjfaflmmmmkfa...',
+    '...acjmmmmlcafqsssssssssssssssssssssssssssssssncaflmmmmka....',
+    '...afkmmmmlcaaqsssssssssssssssssssssssssssssssnaaflmmmmka....',
+    '....akmmmmlcaaeeeeeeeeeeeeeehekkheeeeeeeeeeeeeiaaflmmmmka....',
+    '....akmmmmlfaaciiiiiiiiiiiiigllliiiiiiiiiiiiiicaaflmmmmea....',
+    '....aikggeja.aciiiiiiiiiiiiigllliiiiiiiiiiiiiicaacjecgkia....',
 ]
-FATIA = ['..kkkkkkk..', '.kyyyyyyyk.', '.koooooook.', '..kyryyyk..', '..kyyyryk..',
-         '...kyryk...', '...kyyyk...', '....kyk....', '.....k.....']
-PRANCHETA = ['..kkkkkk..', '.kkyyyykk.', '.kekkkkek.', '.keeeeeek.', '.kerrreek.',
-             '.keeeeeek.', '.kerrrrek.', '.keeeeeek.', '.kerreeek.', '.kkkkkkkk.']
+PERNAS = [
+    [
+        '....aijmmjifaafccccccccccccccieegcccccccccccccfaafilmmjha....',
+        '...aclmmmmnga.agzzzzzzzzzzzzzcagzzzzzzzzzzzzzca.ahnmmmmlfa...',
+        '...aemmmmmmka.abpAAAAAAAAAAAAbabpAAAAAAAAAAAAbaackmmmmmmea...',
+        '...aemmmmmmka.abpAAAAAzAAAAAAbabpAAAAAzAAAAAAbaackmmmmmmea...',
+        '...aclmmmmnga.abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba.ahnmmmmlfa...',
+        '....aijmmjia..abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba.acilmmjha....',
+        '.....afffca...abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..aacfcca.....',
+        '......aaaa....abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba....aaaa......',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
+        '.............aabpAAAAAzAAAAAAbabpAAAAAzAAAAAAbaa.............',
+        '............acfcbbbbbbbbbbbbbcacbbbbbbbbbbbbbcfca............',
+        '...........agiiiiiiiiiiiiiiiigffiiiiiiiiiiiiiiihca...........',
+        '..........achiiiiiiiiiiiiiiiihcciiiiiiiiiiiiiiiiga...........',
+        '..........acghhhhhhhhhhhhhhhhhcchhhhhhhhhhhhhhhhga...........',
+        '...........achhhhhhhhhhhhhhhhgfchhhhhhhhhhhhhhhhca...........',
+        '............acccccccccccccccccaafccccccccccccccfa............',
+        '.............aaaaaaaaaaaaaaaaa..aaaaaaaaaaaaaaaa.............',
+        '.............................................................',
+    ],
+    [
+        '....aijmmjifaafccccccccccccccieegccccccccccccccaafilmmjha....',
+        '...aclmmmmngaafbzzzzzzzzzzzzbfafbzzzzzzzzzzzzbfaahnmmmmlfa...',
+        '...aemmmmmmkaagppAAAAAAAAAAAca.apBAAAAAAAAAAAAcackmmmmmmea...',
+        '...aemmmmmmkafzpAAAAAAzAAAAbfa.azpAAAAzAAAAAAAzcckmmmmmmea...',
+        '...aclmmmmngcbpBAAAAAzAAAAzca...azpAAAAzAAAAAAAbfhnmmmmlfa...',
+        '....aijmmjifcApAAAAAzAAAAAba....acpBAAAAzAAAAAAzffilmmjha....',
+        '.....afffcacbpAAAAAAzAAAAzca.....abpAAAAzAAAAAAAbaacfcca.....',
+        '......aaaaacpBAAAAAzAAAAAba.......azpAAAAzAAAAAAzcaaaaa......',
+        '.........afzpAAAAAzAAAAAzca.......acpBAAAAzAAAAAAbfa.........',
+        '.........abpAAAAAzAAAAAAca.........abpAAAAzAAAAAAzca.........',
+        '........acpBAAAAAzAAAAAzfa.........afzpAAAAzAAAAAAbfa........',
+        '........azpAAAAAzAAAAAAca...........acpBAAAAzAAAAAAca........',
+        '.......abpAAAAAzAAAAAAbca...........aczpAAAAAAAAAAAzca.......',
+        '.......apBAAAAAzAAAAAzca.............acApAAAAzAAAAAAga.......',
+        '......aApAAAAAzAAAAAAbfa.............afbppAAAAzAAAAAzfa......',
+        '.....aczAAAAAzAAAAAAzca...............afzpAAAAAzAAAAAbaaa....',
+        '.....afgbbbbbbbbbbbbca.................acbbbbbbbbbbbbcffca...',
+        '....aciiiiiiiiiiiiiicfa................afiiiiiiiiiiiiiiiica..',
+        '....aciiiiiiiiiiiiiihca................aciiiiiiiiiiiiiiiigca.',
+        '....achhhhhhhhhhhhhhhca................achhhhhhhhhhhhhhhhgfa.',
+        '....achhhhhhhhhhhhhhgfa................afghhhhhhhhhhhhhhhca..',
+        '.....accccccccccccccfa..................afcccccccccccccccfa..',
+        '......aaaaaaaaaaaaaaa....................aaaaaaaaaaaaaaaaa...',
+        '.............................................................',
+    ],
+    [
+        '....aijmmjifaafccccccccccccccieegccccccccccccccaafilmmjha....',
+        '...aclmmmmnga.afbzzzzzzzzzzzzbfbzzzzzzzzzzzzbfa.ahnmmmmlfa...',
+        '...aemmmmmmka.acpAAAAAAAAAAAAzczpAAAAAAAAAAAzfaackmmmmmmea...',
+        '...aemmmmmmka.acpBAAAAzAAAAAAzcApAAAAAzAAAAAzcaackmmmmmmea...',
+        '...aclmmmmnga..azpAAAAzAAAAAAAcpBAAAAAzAAAAAba..ahnmmmmlfa...',
+        '....aijmmjia...abpAAAAAzAAAAAzbpAAAAAzAAAAAAga..acilmmjha....',
+        '.....afffca....acpAAAAAzAAAAAzzpAAAAAzAAAAAAca...aacfcca.....',
+        '......aaaa.....afpBAAAAzAAAAAbzpAAAAAzAAAAAzfa.....aaaa......',
+        '...............afzpAAAAzAAAAAgpBAAAAAzAAAAAzfa...............',
+        '...............afzpAAAAAzAAAAcpAAAAAzAAAAAAba................',
+        '................abpAAAAAzAAAzbpAAAAAzAAAAAAga................',
+        '................acpBAAAAzAAAzzpAAAAAzAAAAAAca................',
+        '................afApAAAAzAAAbABAAAAAzAAAAAzfa................',
+        '................afzpAAAAAzAAbpAAAAAzAAAAAAzfa................',
+        '................afbpAAAAAzAAbpAAAAAzAAAAAAba.................',
+        '.................abpAAAAAzAzbBAAAAAzAAAAAAga.................',
+        '.................acbbbbbbbbgcbbbbbbbbbbbbbcfaa...............',
+        '.................ahiiiiiiiiigiiiiiiiiiiiiiiihca..............',
+        '................achiiiiiiiihhiiiiiiiiiiiiiiihca..............',
+        '................achhhhhhhhhgghhhhhhhhhhhhhhhhca..............',
+        '................afghhhhhhhhgchhhhhhhhhhhhhhhhca..............',
+        '.................afcccccccccccccccccccccccccca...............',
+        '..................aaaaaaaaaaaaaaaaaaaaaaaaaaa................',
+        '.............................................................',
+    ],
+]
 BALAO = ['.kkkkkkkkkkkk.', 'kwwwwwwwwwwwwk', 'kwwwwwwwwwwwwk', 'kwwkwwkwwkwwwk',
          'kwwwwwwwwwwwwk', '.kkkwwkkkkkkk.', '...kwwk.......', '...kwk........', '...kk.........']
 FAISCA = ['......kk......', '......ky......', '.....kyyk.....', '..kkkyyyykkk..',
@@ -55,7 +212,7 @@ ICONES = {
 }
 
 
-def rects(linhas, x=0, y=0):
+def rects(linhas, x=0, y=0, cores=CORES, z=1):
     """Converte o desenho em retângulos, juntando pixels vizinhos da mesma cor."""
     saida = []
     for j, linha in enumerate(linhas):
@@ -68,7 +225,8 @@ def rects(linhas, x=0, y=0):
             fim = i
             while fim + 1 < len(linha) and linha[fim + 1] == ch:
                 fim += 1
-            saida.append(f'<rect x="{x + i}" y="{y + j}" width="{fim - i + 1}" height="1" fill="{CORES[ch]}"/>')
+            saida.append(f'<rect x="{x + i * z}" y="{y + j * z}" width="{(fim - i + 1) * z}" height="{z}" '
+                         f'fill="{cores[ch]}"/>')
             i = fim + 1
     return ''.join(saida)
 
@@ -84,84 +242,130 @@ def icone(nome):
             f'{rects(linhas)}</svg>\n')
 
 
-# Cena: largura 240 x altura 72 em pixels lógicos; o SVG é escalado 4x no README.
-W, H, CHAO = 240, 72, 54
+# Cena: 480 x 144 pixels; o SVG é exibido com 2 pixels de tela por pixel.
+W, H, CHAO = 480, 144, 108
 CICLO = 14  # segundos
-X_INICIO, X_FIM = 50, 182
+X_INICIO, X_FIM = 98, 362
+
+
+def lua(cx, cy, raio, sombra):
+    """Lua crescente: um disco menos outro deslocado."""
+    out = []
+    for y in range(-raio, raio + 1):
+        for x in range(-raio, raio + 1):
+            dentro = x * x + y * y <= raio * raio
+            coberto = (x - sombra) ** 2 + (y + 1) ** 2 <= raio * raio
+            if dentro and not coberto:
+                out.append(r(cx + x, cy + y, 1, 1, '#fff4d6'))
+    return ''.join(out)
 
 
 def ponte():
     p = []
     # Céu em faixas, do topo da noite ao horizonte arroxeado.
-    faixas = ['#0e1033', '#15173f', '#1b1d4d', '#20235a', '#2c2670', '#3a2f7d']
+    faixas = ['#0b0d2c', '#0e1033', '#121439', '#15173f', '#181a46', '#1b1d4d',
+              '#1e2054', '#20235a', '#262566', '#2c2670', '#332a77', '#3a2f7d']
     altura = CHAO // len(faixas) + 1
     for n, cor in enumerate(faixas):
         p.append(r(0, n * altura, W, altura, cor))
-    estrelas = [(14, 6), (37, 15), (60, 4), (83, 11), (104, 3), (126, 14), (141, 7),
-                (163, 3), (176, 12), (199, 5), (219, 13), (231, 4), (92, 21), (150, 19)]
+    estrelas = [(28, 12), (74, 30), (120, 8), (166, 22), (208, 6), (252, 28), (282, 14),
+                (326, 6), (352, 24), (398, 10), (438, 26), (462, 8), (184, 42), (300, 38),
+                (52, 44), (418, 46), (140, 52), (240, 50)]
     for n, (x, y) in enumerate(estrelas):
-        p.append(r(x, y, 1, 1, '#fff4d6', f' class="estrela" style="animation-delay:-{n * 0.37:.2f}s"'))
-    p.append(rects(['..eee.', '.ee...', 'ee....', 'ee....', 'ee....', '.ee...', '..eee.'], 112, 6))  # lua
+        estilo = f' class="estrela" style="animation-delay:-{n * 0.37:.2f}s"'
+        if n % 4 == 0:  # estrelas maiores, em cruz
+            p.append(f'<g{estilo}>' + r(x, y - 1, 1, 3, '#fff4d6') + r(x - 1, y, 3, 1, '#fff4d6') + '</g>')
+        else:
+            p.append(r(x, y, 1, 1, '#fff4d6', estilo))
+    p.append(lua(232, 20, 9, 5))
 
-    # Cidade ao fundo.
-    for x, w, h in [(0, 14, 10), (16, 10, 16), (60, 12, 8), (74, 8, 13), (120, 16, 9),
-                    (150, 10, 14), (162, 12, 7), (226, 14, 12)]:
+    # Cidade ao fundo, com algumas janelas acesas.
+    predios = [(0, 28, 20), (30, 20, 34), (120, 24, 16), (148, 16, 28), (240, 32, 18),
+               (276, 14, 36), (300, 20, 28), (322, 24, 14), (452, 28, 24)]
+    for n, (x, w, h) in enumerate(predios):
         p.append(r(x, CHAO - h, w, h, '#2b2d6b'))
+        for jy in range(CHAO - h + 4, CHAO - 4, 6):
+            for jx in range(x + 3, x + w - 3, 5):
+                if (jx * 7 + jy * 3 + n) % 5 == 0:
+                    p.append(r(jx, jy, 2, 2, '#5b5a9a'))
 
     # Água sob a ponte, com reflexo que corre.
     p.append(r(0, CHAO, W, H - CHAO, '#20235a'))
     p.append('<g class="agua">')
-    for x in range(-24, W + 24, 12):
-        p.append(r(x, CHAO + 8, 5, 1, '#4a4f8f'))
-        p.append(r(x + 6, CHAO + 13, 4, 1, '#4a4f8f'))
+    for x in range(-48, W + 48, 24):
+        p.append(r(x, CHAO + 14, 10, 1, '#4a4f8f') + r(x + 2, CHAO + 15, 6, 1, '#363a7a'))
+        p.append(r(x + 12, CHAO + 24, 8, 1, '#4a4f8f'))
+        p.append(r(x + 6, CHAO + 31, 6, 1, '#363a7a'))
     p.append('</g>')
 
     # Margens: negócio à esquerda, tecnologia à direita.
-    p.append(r(0, CHAO, 58, H - CHAO, '#3b3d5e') + r(0, CHAO, 58, 2, '#6f6d88'))
-    p.append(r(180, CHAO, 60, H - CHAO, '#3b3d5e') + r(180, CHAO, 60, 2, '#6f6d88'))
+    for x0, w in ((0, 116), (360, 120)):
+        p.append(r(x0, CHAO, w, H - CHAO, '#3b3d5e') + r(x0, CHAO, w, 4, '#6f6d88')
+                 + r(x0, CHAO + 4, w, 1, '#55536f'))
+        for x in range(x0 + 4, x0 + w - 4, 14):
+            p.append(r(x, CHAO + 10 + (x % 3) * 6, 6, 1, '#33354f'))
 
-    # Ponte de madeira com corrimão.
-    p.append(r(56, CHAO, 126, 3, '#a8503f') + r(56, CHAO + 3, 126, 1, '#4a2f22'))
-    for x in range(58, 182, 8):
-        p.append(r(x, CHAO - 6, 1, 6, '#4a2f22'))
-    p.append(r(56, CHAO - 6, 126, 1, '#a8503f'))
-    for x in (66, 118, 170):
-        p.append(r(x, CHAO + 4, 2, H - CHAO - 4, '#4a2f22'))
+    # Ponte de madeira: tábuas, corrimão e pilares.
+    p.append(r(112, CHAO, 252, 6, '#a8503f') + r(112, CHAO + 6, 252, 2, '#4a2f22'))
+    for x in range(112, 364, 7):
+        p.append(r(x, CHAO, 1, 6, '#8a3f30'))
+    p.append(r(112, CHAO - 13, 252, 2, '#a8503f') + r(112, CHAO - 11, 252, 1, '#4a2f22'))
+    for x in range(116, 364, 16):
+        p.append(r(x, CHAO - 13, 2, 13, '#4a2f22') + r(x - 1, CHAO - 15, 4, 2, '#a8503f'))
+    for x in (132, 236, 340):
+        p.append(r(x, CHAO + 8, 4, H - CHAO - 8, '#4a2f22') + r(x + 3, CHAO + 8, 1, H - CHAO - 8, '#3a2418'))
 
-    # Negócio: a pizzaria, com toldo listrado e janelas acesas.
-    bx, by = 6, CHAO - 30
-    p.append(r(bx, by + 6, 40, 24, '#fff4d6'))
-    for i in range(0, 40, 4):
-        p.append(r(bx + i, by + 3, 4, 4, '#e8412c' if i % 8 == 0 else '#fff4d6'))
-    p.append(r(bx - 1, by + 2, 42, 1, '#1b1b3a') + r(bx - 1, by + 7, 42, 1, '#1b1b3a'))
-    p.append(r(bx + 4, by + 11, 9, 7, '#1b1b3a') + r(bx + 5, by + 12, 7, 5, '#ffc531'))
-    p.append(r(bx + 27, by + 11, 9, 7, '#1b1b3a') + r(bx + 28, by + 12, 7, 5, '#ffc531'))
-    p.append(r(bx + 16, by + 15, 8, 15, '#1b1b3a') + r(bx + 17, by + 16, 6, 14, '#a8503f'))
-    p.append(r(bx + 21, by + 23, 1, 1, '#ffc531'))
-    p.append(f'<g class="pedido">{rects(BALAO, bx + 20, by - 11)}</g>')
+    # Negócio: a pizzaria, com toldo listrado, placa e janelas acesas.
+    bx, by = 12, CHAO - 60
+    p.append(r(bx, by + 12, 80, 48, '#fff4d6'))
+    for y in range(by + 20, CHAO, 6):  # tijolos discretos
+        for x in range(bx + (y // 6 % 2) * 6, bx + 80, 12):
+            p.append(r(x, y, min(7, bx + 80 - x), 1, '#f1e2bd'))
+    p.append(r(bx + 22, by - 2, 36, 12, '#1b1b3a') + r(bx + 23, by - 1, 34, 10, '#e8412c'))
+    p.append(rects(ICONES['pizza'], bx + 33, by - 2))
+    for n in range(13):  # 13 listras de 6px: vermelhas nas duas pontas
+        cor = '#e8412c' if n % 2 == 0 else '#fff4d6'
+        p.append(r(bx + 1 + n * 6, by + 12, 6, 8, cor) + r(bx + 2 + n * 6, by + 20, 4, 2, cor))
+    p.append(r(bx + 1, by + 11, 78, 1, '#1b1b3a'))
+    for wx in (bx + 7, bx + 55):
+        p.append(r(wx, by + 27, 18, 14, '#1b1b3a') + r(wx + 2, by + 29, 14, 10, '#ffc531')
+                 + r(wx + 8, by + 29, 2, 10, '#1b1b3a') + r(wx + 2, by + 33, 14, 1, '#1b1b3a')
+                 + r(wx + 3, by + 30, 3, 2, '#fff4d6'))
+    p.append(r(bx + 31, by + 30, 18, 30, '#1b1b3a') + r(bx + 33, by + 32, 14, 28, '#a8503f')
+             + r(bx + 35, by + 34, 10, 10, '#8a3f30') + r(bx + 42, by + 46, 2, 2, '#ffc531'))
+    p.append(f'<g class="pedido">{rects(BALAO, bx + 44, by - 26, z=2)}</g>')
 
     # Tecnologia: rack de servidores com luzes piscando.
-    sx, sy = 196, CHAO - 32
-    p.append(r(sx, sy, 30, 32, '#1b1b3a'))
+    sx, sy = 392, CHAO - 66
+    p.append(r(sx, sy, 60, 66, '#1b1b3a') + r(sx + 2, sy + 2, 56, 1, '#2f3366'))
     for n in range(4):
-        y = sy + 2 + n * 7
-        p.append(r(sx + 2, y, 26, 6, '#4a4f8f') + r(sx + 4, y + 2, 10, 2, '#bcc6df'))
+        y = sy + 5 + n * 15
+        p.append(r(sx + 4, y, 52, 12, '#4a4f8f') + r(sx + 4, y, 52, 1, '#6a6fb0')
+                 + r(sx + 8, y + 4, 22, 4, '#bcc6df'))
+        for vx in range(sx + 9, sx + 29, 3):
+            p.append(r(vx, y + 5, 1, 2, '#8a93b8'))
         for m, cor in enumerate(['#46b978', '#ffc531', '#46b978']):
-            p.append(r(sx + 18 + m * 3, y + 2, 2, 2, cor,
+            p.append(r(sx + 36 + m * 6, y + 4, 4, 4, cor,
                        f' class="led" style="animation-delay:-{(n * 3 + m) * 0.29:.2f}s"'))
-    p.append(f'<g class="pronto">{rects(FAISCA, sx + 8, sy - 12)}</g>')
+    p.append(r(sx + 6, CHAO - 1, 8, 1, '#0b0d2c') + r(sx + 46, CHAO - 1, 8, 1, '#0b0d2c'))
+    p.append(f'<g class="pronto">{rects(FAISCA, sx + 16, sy - 24, z=2)}</g>')
 
     # Personagem: anda até o servidor com o pedido e volta com a pizza.
-    pernas_paradas = rects(PERNAS[0], 0, 19)
-    passos = (f'<g class="passo-a">{rects(PERNAS[1], 0, 19)}</g>'
-              f'<g class="passo-b">{rects(PERNAS[0], 0, 19)}</g>'
-              f'<g class="passo-c">{rects(PERNAS[2], 0, 19)}</g>')
-    p.append(f'<g transform="translate({X_INICIO} {CHAO - 23})"><g class="caminho"><g class="vira">'
-             f'<rect x="2" y="23" width="8" height="1" fill="#1b1b3a" opacity=".35"/>'
-             f'<g class="corpo">{rects(CORPO)}</g>'
-             f'<g class="parado">{pernas_paradas}</g><g class="andando">{passos}</g>'
-             f'<g class="leva-pedido">{rects(PRANCHETA, 1, -12)}</g>'
-             f'<g class="leva-pizza">{rects(FATIA, 0, -11)}</g>'
+    z = 0.5  # cada pixel do personagem vale meio pixel da cena (um pixel de tela)
+    alto = len(CORPO) * z
+    largura = len(CORPO[0]) * z
+    def pernas(n):
+        return rects(PERNAS[n], 0, alto, PELE, z)
+    passos = (f'<g class="passo-a">{pernas(1)}</g><g class="passo-b">{pernas(0)}</g>'
+              f'<g class="passo-c">{pernas(2)}</g>')
+    total = alto + len(PERNAS[0]) * z
+    meio = largura / 2 - 7
+    p.append(f'<g transform="translate({X_INICIO} {CHAO - total})"><g class="caminho"><g class="vira">'
+             f'<rect x="{meio - 2}" y="{total - 1}" width="18" height="2" fill="#0b0d2c" opacity=".45"/>'
+             f'{rects(CORPO, 0, 0, PELE, z)}'
+             f'<g class="parado">{pernas(0)}</g><g class="andando">{passos}</g>'
+             f'<g class="leva-pedido">{rects(ICONES["prancheta"], meio, -14)}</g>'
+             f'<g class="leva-pizza">{rects(ICONES["pizza"], meio, -14)}</g>'
              f'</g></g></g>')
 
     d = X_FIM - X_INICIO
@@ -171,7 +375,7 @@ def ponte():
 .led {{ animation: pisca 1.7s steps(1, end) infinite; }}
 @keyframes pisca {{ 0%, 60% {{ opacity: 1; }} 61% {{ opacity: .2; }} }}
 .agua {{ animation: corre 4s linear infinite; }}
-@keyframes corre {{ from {{ transform: translateX(0); }} to {{ transform: translateX(12px); }} }}
+@keyframes corre {{ from {{ transform: translateX(0); }} to {{ transform: translateX(24px); }} }}
 .caminho, .vira, .andando, .parado, .leva-pedido, .leva-pizza, .pedido, .pronto
   {{ animation-duration: {CICLO}s; animation-iteration-count: infinite; }}
 .caminho {{ animation-name: caminho; animation-timing-function: linear; }}
@@ -203,7 +407,7 @@ def ponte():
   .andando, .leva-pizza, .pronto {{ opacity: 0; }}
 }}
 '''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 4}" height="{H * 4}" '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 2}" height="{H * 2}" '
             f'shape-rendering="crispEdges" role="img" aria-label="Vinicius atravessa uma ponte levando um pedido '
             f'da pizzaria até o servidor e volta com a pizza pronta">'
             f'<style>{estilo}</style>{"".join(p)}</svg>\n')
